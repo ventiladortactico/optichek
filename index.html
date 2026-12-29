@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f17">
+  <title>OptiChek — Diagnóstico de PC con informe PDF y comparación antes/después</title>
+  <meta name="description" content="Escaneá el estado completo de una PC con Windows, generá un informe PDF para el cliente y demostrá el antes y después del mantenimiento. Portable, gratis para Windows 10/11.">
+  <link rel="canonical" href="https://optichek.vercel.app/">
+  <meta name="keywords" content="diagnóstico de PC, informe técnico PC, informe PDF reparación PC, herramienta técnicos de computadoras, S.M.A.R.T., comparación antes después">
+  <meta name="author" content="OptiChek">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="OptiChek">
+  <meta property="og:url" content="https://optichek.vercel.app/">
+  <meta property="og:title" content="OptiChek — Escaneá, diagnosticá y demostrá">
+  <meta property="og:description" content="Diagnóstico completo de PC con Windows, informe PDF para tu cliente y comparación antes/después del mantenimiento. Portable y gratis.">
+  <meta property="og:image" content="https://optichek.vercel.app/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OptiChek: escaneo, diagnóstico y comparación antes/después">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OptiChek — Escaneá, diagnosticá y demostrá">
+  <meta name="twitter:description" content="Informe PDF claro para tu cliente y evidencia objetiva del mantenimiento. Portable para Windows 10/11.">
+  <meta name="twitter:image" content="https://optichek.vercel.app/assets/og-image.png">
+  <meta name="twitter:image:alt" content="OptiChek: escaneo, diagnóstico y comparación antes/después">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "OptiChek",
+    "url": "https://optichek.vercel.app/",
+    "image": "https://optichek.vercel.app/assets/og-image.png",
+    "description": "Diagnóstico de PC con Windows: escaneo completo, informe PDF para el cliente y comparación antes/después. Portable y gratis; el Modo técnico agrega el informe completo, tu marca y herramientas de servicio.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "3.42",
+    "fileSize": "38395334",
+    "inLanguage": "es-AR",
+    "downloadUrl": "https://github.com/ventiladortactico/Diagnostico-PC/releases/latest",
+    "codeRepository": "https://github.com/ventiladortactico/Diagnostico-PC",
+    "license": "https://github.com/ventiladortactico/Diagnostico-PC/blob/main/LICENSE",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "ARS",
+      "lowPrice": "0",
+      "highPrice": "29990",
+      "offerCount": "2",
+      "description": "Descarga y uso gratis. Modo técnico: pago único de $29.990 ARS por 12 meses, renovable."
+    },
+    "featureList": [
+      "Escaneo completo de hardware y sistema",
+      "Diagnóstico automático con semáforo",
+      "Hoja de resumen en PDF para el cliente",
+      "Comparación antes/después en PDF",
+      "Historial por servicio",
+      "Limpieza de temporales",
+      "Datos locales"
+    ]
+  }
+  </script>
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.4c0-1 .1-1.5-.5-2.1 2.3-.3 4.7-1.1 4.7-5.2 0-1.1-.4-2.1-1.1-2.8.1-.3.5-1.4-.1-2.8 0 0-.9-.3-3 1.1a10.3 10.3 0 0 0-5.4 0C6.7 4.7 5.8 5 5.8 5c-.6 1.4-.2 2.5-.1 2.8-.7.7-1.1 1.7-1.1 2.8 0 4.1 2.4 4.9 4.7 5.2-.5.5-.6 1.1-.5 2.1V21"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></symbol>
+    <symbol id="i-memory" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 10v4m5-4v4m5-4v4M6 17v3m12-3v3"/></symbol>
+    <symbol id="i-disk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6h.01M10 6h.01"/><circle cx="12" cy="14" r="3"/><path d="m14.5 14.5 3 3"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6m-6 4h6"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 7h13m0 0-3-3m3 3-3 3M20 17H7m0 0 3-3m-3 3 3 3"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6l-3 3-3-3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 9v5m0 3h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3z"/><path d="M15 15h2v2h-2zm4 0h2v6h-6v-2h4z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.6-2L20 8M4 16l2.3 2A7 7 0 0 0 18 16"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0Z"/><path d="M12 8v9"/><circle cx="12" cy="18" r="1.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3v15m0 0 4-4m-4 4-4-4M12 18v3"/><circle cx="12" cy="3" r="1"/><rect x="9" y="7" width="6" height="6" rx="1"/></symbol>
+  </svg>
+
+  <div class="announcement">
+    <div class="container announcement-inner">
+      <span class="announcement-tag">Nuevo</span>
+      <span>OptiChek v3.42 ya disponible: portable, sin instalación y con informe PDF.</span>
+      <a href="https://github.com/ventiladortactico/Diagnostico-PC/releases/latest" target="_blank" rel="noopener">Ver novedades <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio" aria-label="OptiChek, inicio">
+        <img src="assets/optichek-logo.svg" alt="" width="38" height="38">
+        <span>OptiChek</span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="#producto">Producto</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#informes">Informes</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="version-pill">v3.42</span>
+        <a class="btn btn-primary btn-sm" href="https://github.com/ventiladortactico/Diagnostico-PC/releases/latest" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#i-download"/></svg> Descargar
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
+          <svg class="icon icon-menu"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow hero-enter" style="--delay: .05s"><span class="live-dot"></span> Diagnóstico para Windows · Informe PDF</div>
+          <h1 class="hero-enter" style="--delay: .12s">Escaneá, diagnosticá y <span class="gradient-text">demostrá.</span></h1>
+          <p class="hero-lead hero-enter" style="--delay: .19s">OptiChek revisa el estado completo de una PC y genera un informe claro para tu cliente. Después del mantenimiento, compará dos escaneos y mostrá exactamente qué mejoró.</p>
+          <div class="hero-actions hero-enter" style="--delay: .26s">
+            <a class="btn btn-primary btn-lg" href="https://github.com/ventiladortactico/Diagnostico-PC/releases/latest" target="_blank" rel="noopener">
+              <svg class="icon"><use href="#i-download"/></svg> Descargar gratis
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#como-funciona">Ver cómo funciona <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="chip-row hero-enter" style="--delay: .33s">
+            <span class="chip"><svg class="icon"><use href="#i-monitor"/></svg> Windows 10/11</span>
+            <span class="chip"><svg class="icon"><use href="#i-usb"/></svg> Portable</span>
+            <span class="chip"><svg class="icon"><use href="#i-lock"/></svg> Datos locales</span>
+          </div>
+          <div class="hero-meta hero-enter" style="--delay: .4s">
+            <span><strong>38,4 MB</strong> sin instalación</span>
+            <span class="meta-divider"></span>
+            <span><strong>MIT</strong> código abierto</span>
+            <span class="meta-divider"></span>
+            <span><strong>Gratis</strong> sin cuenta obligatoria</span>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-enter" style="--delay: .24s" role="img" aria-label="Vista ilustrativa de OptiChek con un diagnóstico general que funciona con observaciones, métricas de RAM, disco y temperatura, y un informe PDF generado.">
+          <div class="visual-glow" aria-hidden="true"></div>
+          <div class="app-window hero-window" aria-hidden="true">
+            <div class="window-bar">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <span>OptiChek · Escaneo #002</span>
+              <span class="window-status"><i></i> Listo</span>
+            </div>
+            <div class="window-layout">
+              <aside class="mock-sidebar">
+                <div class="mock-brand"><img src="assets/optichek-logo.svg" alt=""><span>OptiChek</span></div>
+                <div class="mock-label">Servicio activo</div>
+                <div class="mock-service"><strong>SRV-20261221-001</strong><span>Notebook · Juan P.</span></div>
+                <div class="mock-button"><svg class="icon"><use href="#i-pulse"/></svg> Iniciar escaneo</div>
+                <div class="mock-nav"><span class="active"><svg class="icon"><use href="#i-monitor"/></svg> Diagnóstico</span><span><svg class="icon"><use href="#i-history"/></svg> Historial</span><span><svg class="icon"><use href="#i-compare"/></svg> Comparar</span><span><svg class="icon"><use href="#i-wrench"/></svg> Modo técnico</span></div>
+                <div class="mock-sidebar-foot"><svg class="icon"><use href="#i-shield"/></svg> Datos en esta PC</div>
+              </aside>
+              <div class="mock-main">
+                <div class="mock-heading">
+                  <div><span class="mock-kicker">Escaneo #002 · Diagnóstico del equipo</span><h3>Estado general del equipo</h3></div>
+                </div>
+                <div class="mock-overview">
+                  <div class="mock-status">
+                    <strong><i class="dot amber"></i> Funciona con observaciones</strong>
+                    <small>3 correctos · 1 requiere atención</small>
+                  </div>
+                  <div class="metric-grid">
+                    <div class="metric-card"><span>RAM</span><strong>41%</strong><small>Uso actual</small><i class="mini-bar blue" style="--fill: 41%"></i></div>
+                    <div class="metric-card"><span>Disco</span><strong>87%</strong><small>Libre</small><i class="mini-bar green" style="--fill: 87%"></i></div>
+                    <div class="metric-card"><span>Temp.</span><strong>61°</strong><small>CPU</small><i class="mini-bar green" style="--fill: 61%"></i></div>
+                  </div>
+                </div>
+                <div class="mock-findings">
+                  <div class="findings-head"><strong>Hallazgos</strong><span>4 aspectos</span></div>
+                  <div class="finding-row"><i class="dot green"></i><span>Espacio en disco</span><small>87% libre</small><svg class="icon"><use href="#i-check"/></svg></div>
+                  <div class="finding-row"><i class="dot green"></i><span>Memoria RAM</span><small>41% en uso</small><svg class="icon"><use href="#i-check"/></svg></div>
+                  <div class="finding-row"><i class="dot green"></i><span>Temperatura</span><small>61 °C · Normal</small><svg class="icon"><use href="#i-check"/></svg></div>
+                  <div class="finding-row"><i class="dot amber"></i><span>Batería</span><small>Salud 42% · Desgaste</small><svg class="icon"><use href="#i-alert"/></svg></div>
+                </div>
+                <div class="mock-report-status"><span><i></i> Informe PDF generado y guardado</span><svg class="icon"><use href="#i-report"/></svg></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card float-pdf" aria-hidden="true">
+            <div class="pdf-icon"><svg class="icon"><use href="#i-report"/></svg></div>
+            <div><span>Informe del cliente</span><strong>SRV-20261221-001_Escaneo002.pdf</strong><small>Listo para entregar</small></div>
+            <svg class="icon float-check"><use href="#i-check"/></svg>
+          </div>
+          <div class="floating-card float-compare" aria-hidden="true">
+            <span class="compare-label">Antes / después</span>
+            <strong>92% <svg class="icon"><use href="#i-arrow"/></svg> 41%</strong>
+            <small>Uso de RAM</small>
+          </div>
+        </div>
+      </div>
+      <div class="container hero-bottom hero-enter" style="--delay: .48s">
+        <span>Hecho para técnicos que quieren mostrar su trabajo.</span>
+        <a href="#producto">Conocé todo lo que analiza <svg class="icon"><use href="#i-chevron"/></svg></a>
+      </div>
+    </section>
+
+    <section class="section problem" id="problema">
+      <div class="container">
+        <div class="section-heading split reveal">
+          <div><div class="eyebrow">El problema que resuelve</div><h2>El mantenimiento no se ve.<br><span class="muted">El informe sí.</span></h2></div>
+          <p>Decir “quedó más rápido” no alcanza. OptiChek convierte el trabajo en métricas, hallazgos y una comparación que el cliente puede entender.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="quote-card reveal">
+            <div class="quote-mark">“</div>
+            <p>Tu cliente no percibe el mantenimiento hasta que ve <strong>qué cambió</strong>.</p>
+            <div class="quote-footer"><span class="avatar">OC</span><span>OptiChek<br><small>Evidencia antes y después</small></span></div>
+            <div class="quote-grid" aria-hidden="true"></div>
+          </article>
+          <article class="evidence-card reveal" style="--delay: .08s">
+            <div class="card-head"><div><span class="mini-kicker">Ejemplo de comparación</span><h3>El resultado, en números</h3></div><span class="status-badge"><i></i> Mejoró</span></div>
+            <div class="evidence-table">
+              <div class="evidence-row evidence-head"><span>Métrica</span><span>Antes</span><span>Después</span><span></span></div>
+              <div class="evidence-row"><span>Uso de RAM</span><strong class="bad">92%</strong><strong class="good">41%</strong><span class="delta down">−51 pts</span></div>
+              <div class="evidence-row"><span>Espacio libre en disco</span><strong class="bad">4%</strong><strong class="good">87%</strong><span class="delta up">+83 pts</span></div>
+              <div class="evidence-row"><span>Temperatura CPU</span><strong class="bad">89°C</strong><strong class="good">61°C</strong><span class="delta down">−28°C</span></div>
+              <div class="evidence-row"><span>Hallazgos activos</span><strong class="bad">4</strong><strong class="good">1</strong><span class="delta up">3 resueltos</span></div>
+            </div>
+            <div class="evidence-foot"><svg class="icon"><use href="#i-compare"/></svg> Un PDF con lo que cambió, lo que mejoró y lo que todavía requiere atención.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="producto">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <div class="eyebrow">Todo en un solo escaneo</div>
+          <h2>La PC completa, <span class="gradient-text">sin cajas negras.</span></h2>
+          <p>Hardware, sistema, estabilidad y recomendaciones. Cada hallazgo queda clasificado con una explicación clara.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card feature-wide reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-cpu"/></svg></div>
+            <div class="feature-copy"><h3>Escaneo completo de hardware y sistema</h3><p>CPU, RAM con tipo y velocidad, swap, discos con S.M.A.R.T., particiones, GPU, placa, batería, temperaturas y tiempo de encendido.</p></div>
+            <div class="hardware-tags" aria-hidden="true"><span>CPU</span><span>RAM DDR5</span><span>NVMe · S.M.A.R.T.</span><span>GPU</span><span>Batería</span><span>Sensores</span></div>
+          </article>
+          <article class="feature-card reveal" style="--delay: .04s">
+            <div class="feature-icon"><svg class="icon"><use href="#i-pulse"/></svg></div>
+            <h3>Diagnóstico con semáforo</h3><p>Cada aspecto queda como Correcto, Atención o Problema, con su explicación. Las observaciones menores se marcan como Info.</p>
+            <div class="status-list"><span><i class="dot green"></i> Correcto</span><span><i class="dot amber"></i> Atención</span><span><i class="dot red"></i> Problema</span></div>
+          </article>
+          <article class="feature-card reveal" style="--delay: .08s">
+            <div class="feature-icon"><svg class="icon"><use href="#i-report"/></svg></div>
+            <h3>Informe PDF para el cliente</h3><p>Una hoja de resumen simple y concreta para entregar. Con Modo técnico, el PDF suma las páginas técnicas con todo el detalle del escaneo.</p>
+            <div class="mini-pages" aria-hidden="true"><i></i><i></i><i></i></div>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-network"/></svg></div>
+            <h3>Inicio, servicios y tareas</h3><p>Entradas reales de inicio, tareas programadas activas y servicios de terceros en ejecución, sin recortes.</p>
+          </article>
+          <article class="feature-card reveal" style="--delay: .04s">
+            <div class="feature-icon"><svg class="icon"><use href="#i-alert"/></svg></div>
+            <h3>Estabilidad separada</h3><p>Pantallas azules confirmadas y apagados inesperados se cuentan por separado sobre los últimos 30 días.</p>
+          </article>
+          <article class="feature-card reveal" style="--delay: .08s">
+            <div class="feature-icon"><svg class="icon"><use href="#i-history"/></svg></div>
+            <h3>Historial por servicio</h3><p>Cada cliente tiene un ID único, escaneos numerados y nombrables, y comparaciones entre escaneos.</p>
+          </article>
+          <article class="feature-card feature-compare reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-compare"/></svg></div>
+            <div><h3>Comparación antes/después</h3><p>Elegí dos escaneos y obtené un PDF con hallazgos resueltos, nuevos y persistentes.</p></div>
+            <div class="compare-mini" aria-hidden="true"><span>Antes<strong>3</strong></span><svg class="icon"><use href="#i-arrow"/></svg><span>Después<strong>0</strong></span></div>
+          </article>
+          <article class="feature-card reveal">
+            <div class="feature-icon"><svg class="icon"><use href="#i-wrench"/></svg></div>
+            <h3>Modo técnico</h3><p>Tu marca en el PDF, informe técnico completo, recomendaciones manuales, revisión física y reparaciones asistidas.</p>
+          </article>
+          <article class="feature-card reveal" style="--delay: .04s">
+            <div class="feature-icon green"><svg class="icon"><use href="#i-shield"/></svg></div>
+            <h3>Privacidad local</h3><p>Los escaneos, servicios e historial quedan en la carpeta <code>servicios\</code> de la PC; los informes, en <code>Descargas</code>. La nube solo valida cuenta y licencia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="como-funciona">
+      <div class="container">
+        <div class="section-heading split reveal">
+          <div><div class="eyebrow">Cómo funciona</div><h2>De la PC al informe,<br><span class="muted">en cuatro pasos.</span></h2></div>
+          <p>Pensado para usarlo en el banco de trabajo o en el domicilio del cliente. Sin instalación, sin configuraciones complicadas.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal"><span class="step-number">01</span><div class="step-icon"><svg class="icon"><use href="#i-download"/></svg></div><h3>Descargá y ejecutá</h3><p>Abrí <strong>OptiChek.exe</strong>, idealmente como administrador.</p></article>
+          <article class="step reveal" style="--delay: .06s"><span class="step-number">02</span><div class="step-icon"><svg class="icon"><use href="#i-report"/></svg></div><h3>Creá el servicio</h3><p>Cargá el nombre del cliente y del técnico asignado.</p></article>
+          <article class="step reveal" style="--delay: .12s"><span class="step-number">03</span><div class="step-icon"><svg class="icon"><use href="#i-pulse"/></svg></div><h3>Escaneá y entregá</h3><p>Generá el diagnóstico y la hoja de resumen en PDF lista para el cliente.</p></article>
+          <article class="step reveal" style="--delay: .18s"><span class="step-number">04</span><div class="step-icon"><svg class="icon"><use href="#i-compare"/></svg></div><h3>Mantené y compará</h3><p>Volvé a escanear y usá Comparar para mostrar el antes/después.</p></article>
+        </div>
+        <div class="technical-panel reveal">
+          <div class="technical-copy"><div class="eyebrow">Para quienes quieren saber cómo lo hace</div><h3>Recolección real. Reglas claras. Informe propio.</h3><p>OptiChek usa WMI y psutil, lee eventos de Windows y aplica un motor de reglas con umbrales definidos. Después genera HTML propio y lo exporta a PDF con Edge o Chrome.</p><div class="tech-tags"><span>Python 3.12+</span><span>WMI / psutil</span><span>Visor de eventos</span><span>Registro de Windows</span><span>HTML → PDF</span></div></div>
+          <div class="pipeline" aria-label="Flujo técnico de OptiChek">
+            <div class="pipeline-node"><svg class="icon"><use href="#i-cpu"/></svg><span>Recolectar</span><small>WMI · psutil</small></div><i></i>
+            <div class="pipeline-node"><svg class="icon"><use href="#i-pulse"/></svg><span>Diagnosticar</span><small>Reglas · semáforo</small></div><i></i>
+            <div class="pipeline-node"><svg class="icon"><use href="#i-report"/></svg><span>Informar</span><small>HTML · PDF</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section showcase" id="informes">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <div class="eyebrow">Del escaneo a la evidencia</div>
+          <h2>Una app clara. <span class="gradient-text">Un informe que se entiende.</span></h2>
+          <p>El cliente recibe una hoja de resumen simple y concreta. Con Modo técnico, el PDF suma el detalle completo del escaneo.</p>
+        </div>
+        <div class="showcase-shell reveal">
+          <div class="showcase-tabs" role="tablist" aria-label="Vistas de OptiChek">
+            <button role="tab" id="tab-app" aria-controls="panel-app" aria-selected="true" tabindex="0" data-tab="app"><svg class="icon"><use href="#i-monitor"/></svg> Aplicación</button>
+            <button role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1" data-tab="pdf"><svg class="icon"><use href="#i-report"/></svg> Informe PDF</button>
+            <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1" data-tab="compare"><svg class="icon"><use href="#i-compare"/></svg> Comparación</button>
+          </div>
+
+          <div class="showcase-panel" id="panel-app" role="tabpanel" aria-labelledby="tab-app" data-panel="app" tabindex="0">
+            <div class="showcase-app" aria-hidden="true">
+              <aside class="showcase-sidebar">
+                <div class="mock-brand"><img src="assets/optichek-logo.svg" alt=""><span>OptiChek</span></div>
+                <div class="mock-label">Servicio activo</div>
+                <div class="mock-service"><strong>SRV-20261221-001</strong><span>Juan Pérez · Notebook</span></div>
+                <div class="mock-button"><svg class="icon"><use href="#i-pulse"/></svg> Iniciar escaneo</div>
+                <div class="mock-nav"><span class="active"><svg class="icon"><use href="#i-monitor"/></svg> Diagnóstico</span><span><svg class="icon"><use href="#i-history"/></svg> Historial</span><span><svg class="icon"><use href="#i-compare"/></svg> Comparar</span><span><svg class="icon"><use href="#i-wrench"/></svg> Modo técnico</span></div>
+              </aside>
+              <div class="showcase-main">
+                <div class="showcase-main-head"><div><span class="mock-kicker">Escaneo #002 · Después del mantenimiento</span><h3>Diagnóstico del equipo</h3></div><span class="status-badge warn"><i></i> Funciona con observaciones</span></div>
+                <div class="showcase-metrics">
+                  <div><span>Hallazgos activos</span><strong>1</strong><em>Antes: 4</em><i class="mini-bar amber" style="--fill:25%"></i></div>
+                  <div><span>Memoria RAM</span><strong>41<small>%</small></strong><em>Antes: 92%</em><i class="mini-bar blue" style="--fill:41%"></i></div>
+                  <div><span>Espacio libre</span><strong>87<small>%</small></strong><em>Antes: 4%</em><i class="mini-bar green" style="--fill:87%"></i></div>
+                  <div><span>Temperatura CPU</span><strong>61<small>°C</small></strong><em>Antes: 89°C</em><i class="mini-bar green" style="--fill:61%"></i></div>
+                </div>
+                <div class="showcase-lower">
+                  <div class="showcase-findings"><div class="findings-head"><strong>Hallazgos del escaneo</strong><span>4 aspectos</span></div><div class="finding-row"><i class="dot green"></i><span>Espacio en disco</span><small>87% libre</small><svg class="icon"><use href="#i-check"/></svg></div><div class="finding-row"><i class="dot green"></i><span>Memoria RAM</span><small>41% en uso</small><svg class="icon"><use href="#i-check"/></svg></div><div class="finding-row"><i class="dot green"></i><span>Temperatura</span><small>61 °C · Normal</small><svg class="icon"><use href="#i-check"/></svg></div><div class="finding-row"><i class="dot amber"></i><span>Batería</span><small>Salud 42% · Desgaste</small><svg class="icon"><use href="#i-alert"/></svg></div></div>
+                  <div class="showcase-history"><div class="findings-head"><strong>Historial del servicio</strong><span>2 escaneos</span></div><div class="timeline-item"><i></i><div><strong>#002 · Después</strong><span>Funciona con observaciones</span></div><b>Actual</b></div><div class="timeline-item"><i></i><div><strong>#001 · Antes</strong><span>Requiere atención urgente</span></div></div><div class="timeline-item"><i></i><div><strong>Comparación</strong><span>3 hallazgos resueltos</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" data-panel="pdf" tabindex="0" hidden>
+            <div class="pdf-stage" aria-hidden="true">
+              <div class="paper paper-back"></div>
+              <div class="paper paper-front">
+                <div class="paper-top"><div class="paper-brand"><img src="assets/optichek-logo.svg" alt=""><strong>OptiChek</strong></div><span>Hoja de resumen para el cliente</span></div>
+                <div class="paper-title"><div><span>SRV-20261221-001 · Escaneo #002 · 21/12/2026</span><h4>Resultado del servicio</h4><p>Juan Pérez · Notebook</p></div></div>
+                <div class="paper-status"><span>Estado general del equipo</span><strong><i class="dot amber"></i> Funciona con observaciones</strong></div>
+                <div class="paper-section paper-findings"><h5>Qué se encontró</h5>
+                  <ul>
+                    <li><i class="dot green"></i><p><strong>Espacio suficiente en C:</strong> 87% del disco disponible.</p></li>
+                    <li><i class="dot green"></i><p><strong>Uso de memoria dentro de lo normal:</strong> 41% en uso.</p></li>
+                    <li><i class="dot green"></i><p><strong>Temperaturas normales:</strong> máxima 61 °C.</p></li>
+                    <li><i class="dot amber"></i><p><strong>Batería con desgaste:</strong> conserva 42% de su capacidad original.</p></li>
+                  </ul>
+                </div>
+                <div class="paper-note"><svg class="icon"><use href="#i-shield"/></svg> Las observaciones se basan en mediciones automáticas del escaneo. El detalle técnico completo se agrega con Modo técnico.</div>
+                <div class="paper-footer"><span>OptiChek · Diagnóstico técnico</span><span>Página 1</span></div>
+              </div>
+              <div class="pdf-float"><svg class="icon"><use href="#i-report"/></svg><div><strong>Informe PDF</strong><span>Hoja del cliente + detalle con Modo técnico</span></div></div>
+            </div>
+          </div>
+
+          <div class="showcase-panel" id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" data-panel="compare" tabindex="0" hidden>
+            <div class="compare-stage" aria-hidden="true">
+              <div class="compare-head"><div><span class="mini-kicker">SRV-20261221-001</span><h4>Antes y después del mantenimiento</h4></div><span class="status-badge"><i></i> 3 hallazgos resueltos</span></div>
+              <div class="compare-columns">
+                <div class="compare-card before"><span class="compare-card-label">Antes · Escaneo #001</span><div class="compare-status">Requiere atención urgente</div><div class="compare-line"><span>Uso de RAM</span><strong>92%</strong></div><div class="compare-line"><span>Espacio libre en disco</span><strong>4%</strong></div><div class="compare-line"><span>Temperatura</span><strong>89°C</strong></div><div class="compare-line"><span>Hallazgos activos</span><strong>4</strong></div></div>
+                <div class="compare-arrow"><svg class="icon"><use href="#i-arrow"/></svg></div>
+                <div class="compare-card after"><span class="compare-card-label">Después · Escaneo #002</span><div class="compare-status">Funciona con observaciones</div><div class="compare-line"><span>Uso de RAM</span><strong>41%</strong></div><div class="compare-line"><span>Espacio libre en disco</span><strong>87%</strong></div><div class="compare-line"><span>Temperatura</span><strong>61°C</strong></div><div class="compare-line"><span>Hallazgos activos</span><strong>1</strong></div></div>
+              </div>
+              <div class="resolved-list"><div><svg class="icon"><use href="#i-check"/></svg><span>Espacio en disco crítico</span><b>Resuelto</b></div><div><svg class="icon"><use href="#i-check"/></svg><span>Uso excesivo de RAM</span><b>Resuelto</b></div><div><svg class="icon"><use href="#i-check"/></svg><span>Temperatura elevada</span><b>Resuelto</b></div><div class="persistent"><svg class="icon"><use href="#i-alert"/></svg><span>Salud de batería</span><b>Persistente</b></div></div>
+            </div>
+          </div>
+          <div class="showcase-caption">Vistas ilustrativas basadas en el flujo real de OptiChek. Los datos mostrados son ejemplos.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="precios">
+      <div class="container">
+        <div class="section-heading centered reveal">
+          <div class="eyebrow">Gratis vs. modo técnico</div>
+          <h2>Empezá gratis. <span class="gradient-text">Profesionalizá tu informe.</span></h2>
+          <p>La versión gratuita ya escanea, diagnostica, guarda el historial y compara escaneos. El modo técnico agrega tu marca y el informe técnico completo.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <div class="plan-head"><span class="plan-icon"><svg class="icon"><use href="#i-monitor"/></svg></span><div><h3>Gratis</h3><p>Para revisar tu PC o entregar tu primer informe.</p></div></div>
+            <div class="price"><strong>$0</strong><span>para siempre</span></div>
+            <a class="btn btn-ghost btn-full" href="https://github.com/ventiladortactico/Diagnostico-PC/releases/latest" target="_blank" rel="noopener">Descargar gratis <svg class="icon"><use href="#i-download"/></svg></a>
+            <div class="plan-divider"></div>
+            <ul class="plan-list">
+              <li><svg class="icon"><use href="#i-check"/></svg> Escaneo completo y diagnóstico automático</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Hoja de resumen en PDF para el cliente</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Comparación antes/después completa en PDF</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Historial por servicio</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Recomendaciones automáticas</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Limpieza de temporales</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Sin cuenta obligatoria</li>
+            </ul>
+          </article>
+          <article class="price-card featured reveal" style="--delay: .08s">
+            <div class="popular-tag"><svg class="icon"><use href="#i-spark"/></svg> Para técnicos</div>
+            <div class="plan-head"><span class="plan-icon blue"><svg class="icon"><use href="#i-wrench"/></svg></span><div><h3>Modo técnico</h3><p>Tu marca, el informe completo y herramientas de servicio.</p></div></div>
+            <div class="price"><strong>$29.990</strong><span>ARS · pago único por 12 meses</span></div>
+            <div class="renew-note"><svg class="icon"><use href="#i-refresh"/></svg> Renovable, sin débito automático</div>
+            <a class="btn btn-primary btn-full" href="https://github.com/ventiladortactico/Diagnostico-PC/releases/latest" target="_blank" rel="noopener">Descargar y activar en la app <svg class="icon"><use href="#i-arrow"/></svg></a>
+            <div class="plan-divider"></div>
+            <ul class="plan-list">
+              <li><svg class="icon"><use href="#i-check"/></svg> Todo lo incluido en Gratis</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Informe técnico completo en PDF (diagnóstico, métricas, hardware, SMART e inicio)</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Tu logo, nombre y WhatsApp en el PDF</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Recomendaciones manuales por escaneo</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Revisión física guiada con checklist</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Reparaciones asistidas: SFC, DISM y reset de red</li>
+              <li><svg class="icon"><use href="#i-check"/></svg> Checklist, reparaciones, limpieza, seguridad y navegadores en el informe</li>
+            </ul>
+          </article>
+        </div>
+        <p class="pricing-note reveal">La compra se inicia dentro de OptiChek y se procesa con Mercado Pago. El sitio no solicita datos de tarjeta.</p>
+      </div>
+    </section>
+
+    <section class="section download-section" id="descargar">
+      <div class="container">
+        <div class="download-card reveal">
+          <div class="download-main">
+            <div class="eyebrow">Descarga y requisitos</div>
+            <h2>Listo para tu próximo servicio.</h2>
+            <p>Un solo ejecutable. Sin instalación. Copialo a un pendrive y creá tu primer servicio en la PC del cliente.</p>
+            <div class="download-actions">
+              <a class="btn btn-primary btn-lg" href="https://github.com/ventiladortactico/Diagnostico-PC/releases/latest" target="_blank" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> Descargar OptiChek.exe</a>
+              <a class="btn btn-ghost btn-lg" href="https://github.com/ventiladortactico/Diagnostico-PC" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> Ver repositorio</a>
+            </div>
+            <div class="download-meta"><span><strong>v3.42</strong> · 20/12/2026</span><span><strong>38.395.334 bytes</strong> · x64</span><span><strong>Windows 10/11</strong></span></div>
+          </div>
+          <aside class="download-side">
+            <div class="file-card"><div class="file-icon"><svg class="icon"><use href="#i-monitor"/></svg></div><div><span>Archivo de la versión actual</span><strong>OptiChek.exe</strong><small>≈ 38,4 MB · portable</small></div><svg class="icon file-check"><use href="#i-check"/></svg></div>
+            <div class="hash-box"><div><span>SHA-256 · v3.42</span><button type="button" class="copy-btn" data-copy="A267D4388154EA1381785FC23C1AAA0B997D1B9E6F5859E3054A3D9065AAFBD5" aria-label="Copiar SHA-256"><svg class="icon"><use href="#i-copy"/></svg> Copiar</button></div><code>A267D4388154EA1381785FC23C1AAA0B997D1B9E6F5859E3054A3D9065AAFBD5</code></div>
+          </aside>
+        </div>
+        <div class="requirements-grid">
+          <article class="info-card reveal"><div class="feature-icon"><svg class="icon"><use href="#i-monitor"/></svg></div><h3>Requisitos</h3><ul><li>Windows 10 u 11 (x64)</li><li>Administrador para S.M.A.R.T. y temperaturas</li><li>Edge o Chrome para exportar PDF</li><li>Sin navegador, el informe se guarda en HTML</li></ul></article>
+          <article class="info-card reveal" style="--delay: .05s"><div class="feature-icon amber"><svg class="icon"><use href="#i-alert"/></svg></div><h3>Aviso de SmartScreen</h3><p>El ejecutable no tiene firma digital. Windows puede mostrar “origen desconocido”. Verificá el SHA-256 y elegí <strong>Más información → Ejecutar de todos modos</strong>.</p></article>
+          <article class="info-card reveal" style="--delay: .1s"><div class="feature-icon green"><svg class="icon"><use href="#i-refresh"/></svg></div><h3>Actualización y pendrive</h3><p>Reemplazá el <code>.exe</code>: <code>config.json</code> y <code>servicios\</code> se conservan. En un pendrive alcanza con copiar el ejecutable; la carpeta se crea sola. Los informes se guardan en <code>Descargas</code>.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section license" id="licencia">
+      <div class="container license-grid">
+        <div class="license-copy reveal">
+          <div class="eyebrow">Licencia y pago</div>
+          <h2>Activá el modo técnico<br><span class="muted">en tres pasos.</span></h2>
+          <p>La licencia se liga a tu cuenta de técnico. Podés pagar desde la PC o escaneando un QR con la app de Mercado Pago del celular.</p>
+          <div class="license-steps">
+            <div><span>1</span><p><strong>Descargá OptiChek</strong> y abrí Modo técnico.</p></div>
+            <div><span>2</span><p><strong>Creá tu cuenta</strong> con email y contraseña.</p></div>
+            <div><span>3</span><p><strong>Pagá con Mercado Pago</strong> por QR o checkout.</p></div>
+          </div>
+          <div class="activation-note"><svg class="icon"><use href="#i-refresh"/></svg><span><strong>Activación automática.</strong> Cuando Mercado Pago confirma, la app habilita el modo técnico. Si no llega la confirmación, usá “Ya pagué, verificar”.</span></div>
+        </div>
+        <div class="license-visual reveal" style="--delay: .08s" aria-hidden="true">
+          <div class="license-window">
+            <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>Modo técnico</span></div>
+            <div class="license-window-body">
+              <div class="license-plan"><div><span>Licencia de técnico</span><strong>$29.990 <small>ARS</small></strong><em>12 meses · renovable</em></div><span class="status-badge"><i></i> Activación automática</span></div>
+              <div class="qr-row"><div class="qr-code">
+                <svg viewBox="0 0 29 29" shape-rendering="crispEdges"><rect width="29" height="29" fill="#f8fafc"/><path fill="#0b0f17" d="M2 2h7v7H2zm2 2v3h3V4zm16-2h7v7h-7zm2 2v3h3V4zM2 20h7v7H2zm2 2v3h3v-3zM11 2h2v3h-2zm4 1h3v2h-3zm-5 4h2v3h-2zm6 0h4v2h-4zM11 10h3v2h-3zm5 0h2v4h-2zm-6 4h4v2h-4zm7 0h3v3h-3zM11 17h2v4h-2zm4-1h3v2h-3zm5 1h4v2h-4zM2 11h3v2H2zm0 4h2v3H2zm24-4h3v2h-3zm1 5h2v4h-2zM11 23h2v4h-2zm4 1h4v2h-4zm6-1h3v3h-3zm3 3h3v2h-3zM18 25h2v2h-2z"/></svg>
+              </div><div><span>Pagá desde el celular</span><strong>Escaneá el QR</strong><p>Usá la app de Mercado Pago. La licencia se acredita en tu cuenta.</p><small>QR ilustrativo</small></div></div>
+              <div class="license-actions"><span>O pagá desde esta PC</span><div class="mock-button">Abrir checkout</div></div>
+              <div class="license-foot"><svg class="icon"><use href="#i-shield"/></svg> Mercado Pago procesa el pago. OptiChek no ve tu tarjeta.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section privacy" id="privacidad">
+      <div class="container">
+        <div class="privacy-card reveal">
+          <div class="privacy-intro">
+            <div class="privacy-shield"><svg class="icon"><use href="#i-shield"/></svg></div>
+            <div class="eyebrow">Privacidad y seguridad</div>
+            <h2>Tus clientes no son el producto.</h2>
+            <p>Los escaneos, servicios, checklist e informes se guardan solo en la PC. La nube se usa únicamente para tu cuenta, tu marca y la licencia.</p>
+            <a class="text-link" href="https://github.com/ventiladortactico/Diagnostico-PC/blob/main/LICENSE" target="_blank" rel="noopener">Código abierto con licencia MIT <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="privacy-columns">
+            <div class="privacy-local"><span class="privacy-label"><i class="dot green"></i> En esta PC</span><h3>Todo el trabajo</h3><ul><li>Escaneos y métricas</li><li>Servicios e historial</li><li>Recomendaciones y checklist</li><li>Informes HTML y PDF, en Descargas</li></ul><code>servicios\ · Descargas\</code></div>
+            <div class="privacy-cloud"><span class="privacy-label"><i class="dot blue"></i> En la nube</span><h3>Solo cuenta y licencia</h3><ul><li>Email y nombre del técnico</li><li>WhatsApp y ruta del logo (la imagen no se sube)</li><li>Estado y vencimiento de la licencia</li><li>ID de la sesión activa (una PC a la vez)</li></ul><span class="cloud-note">Firebase Auth + Firestore</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal"><div class="eyebrow">Preguntas frecuentes</div><h2>Todo lo que necesitás saber.</h2><p>¿Te quedó otra duda? Podés abrir un issue en el repositorio público.</p><a class="btn btn-ghost" href="https://github.com/ventiladortactico/Diagnostico-PC/issues/new" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> Consultar en GitHub</a></div>
+        <div class="faq-list reveal" style="--delay: .06s">
+          <details name="faq" open><summary>¿Es gratis?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Sí. La versión gratuita hace escaneo, diagnóstico, la hoja de resumen en PDF, historial y comparaciones (también en PDF). El modo técnico licenciado agrega el informe técnico completo, tu marca, recomendaciones manuales, revisión física y reparaciones asistidas.</p></details>
+          <details name="faq"><summary>¿Necesito instalar algo?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>No. Es un <code>.exe</code> portable para Windows 10 u 11. Solo necesitás Edge o Chrome si querés exportar el informe a PDF; si no están instalados, se guarda en HTML.</p></details>
+          <details name="faq"><summary>¿Por qué Windows muestra una advertencia?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>El ejecutable no tiene firma de código. Verificá el SHA-256 publicado en esta página y usá <strong>Más información → Ejecutar de todos modos</strong>.</p></details>
+          <details name="faq"><summary>¿Sube los datos de mis clientes?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>No. Los escaneos, el historial y la configuración quedan en la carpeta <code>servicios\</code> de tu PC, y los informes se guardan en <code>Descargas</code>. La nube solo guarda tu cuenta, tu marca (WhatsApp y ruta del logo) y el estado de la licencia.</p></details>
+          <details name="faq"><summary>¿Funciona sin internet?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>El escaneo y los informes se generan localmente. Iniciar sesión, pagar o validar la licencia requiere conexión.</p></details>
+          <details name="faq"><summary>¿Puedo usarlo en un pendrive?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Sí. Copiá <code>OptiChek.exe</code> y la app crea la carpeta <code>servicios\</code> cuando generás el primer servicio.</p></details>
+          <details name="faq"><summary>¿Cuánto dura la licencia?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>12 meses desde el pago. Si renovás antes de que venza, los días se suman. Es un pago único por 12 meses, renovable y sin débito automático.</p></details>
+          <details name="faq"><summary>¿Cómo pago?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Dentro de la app, en Modo técnico: QR para la app de Mercado Pago del celular o checkout en la PC. Se activa sola cuando se confirma el pago.</p></details>
+          <details name="faq"><summary>¿Qué pasa si actualizo?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Reemplazás el <code>.exe</code>. Tu <code>config.json</code> y la carpeta <code>servicios\</code> se mantienen.</p></details>
+          <details name="faq"><summary>¿Funciona en Windows 7/8?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>No. OptiChek requiere Windows 10 u 11 de 64 bits.</p></details>
+          <details name="faq"><summary>¿Las temperaturas son siempre exactas?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>Dependen del firmware de cada equipo. Si el fabricante no expone sensores, el informe lo aclara. OptiChek prueba varias fuentes: LibreHardwareMonitor, OpenHardwareMonitor, ACPI, contadores de Windows y <code>nvidia-smi</code>.</p></details>
+          <details name="faq"><summary>¿Se puede usar en dos PC?<svg class="icon"><use href="#i-chevron"/></svg></summary><p>La licencia pertenece a la cuenta y permite una sola sesión activa a la vez. Si entrás en otra PC, se cierra la sesión anterior.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta-section">
+      <div class="container">
+        <div class="final-cta reveal">
+          <div class="final-grid" aria-hidden="true"></div>
+          <div class="final-copy"><div class="eyebrow">Tu próximo servicio, con evidencia</div><h2>Convertí el mantenimiento<br>en un resultado que se ve.</h2><p>Descargá OptiChek, escaneá la PC y entregá un informe que hable por vos.</p><div class="final-actions"><a class="btn btn-primary btn-lg" href="https://github.com/ventiladortactico/Diagnostico-PC/releases/latest" target="_blank" rel="noopener"><svg class="icon"><use href="#i-download"/></svg> Descargar gratis</a><a class="btn btn-ghost btn-lg" href="https://github.com/ventiladortactico/Diagnostico-PC" target="_blank" rel="noopener"><svg class="icon"><use href="#i-github"/></svg> Ver código</a></div></div>
+          <div class="final-mark" aria-hidden="true"><img src="assets/optichek-logo.svg" alt=""><span>OptiChek</span><small>v3.42 · Windows 10/11</small></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand" href="#inicio"><img src="assets/optichek-logo.svg" alt="" width="36" height="36"><span>OptiChek</span></a><p>Diagnóstico de PC con informe PDF y comparación antes/después.</p><span class="footer-version">v3.42 · release del 20/12/2026</span></div>
+      <div class="footer-col"><h3>Producto</h3><a href="#producto">Qué hace</a><a href="#como-funciona">Cómo funciona</a><a href="#precios">Precios</a><a href="#descargar">Descarga</a></div>
+      <div class="footer-col"><h3>Recursos</h3><a href="https://github.com/ventiladortactico/Diagnostico-PC" target="_blank" rel="noopener">Repositorio</a><a href="https://github.com/ventiladortactico/Diagnostico-PC/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/ventiladortactico/Diagnostico-PC/issues" target="_blank" rel="noopener">Soporte</a><a href="#faq">Preguntas frecuentes</a></div>
+      <div class="footer-col"><h3>Legal</h3><a href="#privacidad">Privacidad</a><a href="https://github.com/ventiladortactico/Diagnostico-PC/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a><a href="https://github.com/ventiladortactico/Diagnostico-PC" target="_blank" rel="noopener">Código abierto</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year>2026</span> OptiChek · Código con licencia MIT.</span><span>Hecho para técnicos de PC.</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="icon"><use href="#i-check"/></svg><span>SHA-256 copiado</span></div>
+  <script src="script.js"></script>
+</body>
+</html>
