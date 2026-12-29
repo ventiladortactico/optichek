@@ -3,7 +3,7 @@
 Sitio estático de una sola página para **OptiChek**, listo para desplegar en [Vercel](https://vercel.com).
 No tiene build, dependencias ni paso de compilación: son archivos estáticos que se sirven tal cual.
 
-Repositorio: [`ventiladortactico/optichek`](https://github.com/ventiladortactico/optichek) (privado).
+Repositorio: [`ventiladortactico/optichek`](https://github.com/ventiladortactico/optichek).
 
 ## Contenido
 
@@ -39,7 +39,7 @@ Luego abrí `http://localhost:8080/`. También podés abrir `index.html` con dob
 
 ### Desde la web (recomendado)
 
-1. En [vercel.com/new](https://vercel.com/new), importá el repositorio `ventiladortactico/optichek` (si no aparece, ajustá el acceso del GitHub App de Vercel para incluir ese repo).
+1. En [vercel.com/new](https://vercel.com/new), importá el repositorio público `ventiladortactico/optichek` (si no aparece en la lista, recargá la página o buscá `ventiladortactico/optichek`).
 2. Configuración del proyecto:
    - **Project Name:** `optichek` (para que el dominio por defecto sea `https://optichek.vercel.app`)
    - **Framework Preset:** `Other`
